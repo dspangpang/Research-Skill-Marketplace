@@ -17,9 +17,23 @@
 
 <br/>
 
-[English](#-overview) · [中文](README_zh.md) · [Install](#-quick-install) · [Usage](#-usage) · [Contributing](#-contributing)
+[English](#-overview) · [中文](README_zh.md) · [Overview](#-overview) · [Install](#-quick-install) · [Usage](#-usage) · [Contributing](#-contributing)
 
 </div>
+
+---
+
+## 📖 Overview
+
+**Research Skill Marketplace** is an open-source collection of Claude skills built for researchers, academics, and knowledge workers. Compatible with **Claude Code**, **Claude.ai**, and **Claude Desktop**. Each skill is a fully independent plugin — English and Chinese versions are separate and can be installed individually.
+
+### Key Features
+
+- **Multi-Platform** — Works with Claude Code, Claude.ai (web), Claude Desktop, and Claude API
+- **Bilingual** — Chinese versions available separately ([中文版](README_zh.md))
+- **Modular** — Each skill is self-contained; install only what you need
+- **Extensible** — Scaffold new skills in seconds with the built-in generator
+- **PDF-Ready** — Upload a paper and start working instantly
 
 ---
 
@@ -74,20 +88,6 @@ skill = client.beta.skills.create(
 ```
 
 See the [Skills API Guide](https://docs.claude.com/en/api/skills-guide) for full API documentation.
-
----
-
-## 📖 Overview
-
-**Research Skill Marketplace** is an open-source collection of Claude skills built for researchers, academics, and knowledge workers. Compatible with **Claude Code**, **Claude.ai**, and **Claude Desktop**. Each skill is a fully independent plugin — English and Chinese versions are separate and can be installed individually.
-
-### Key Features
-
-- **Multi-Platform** — Works with Claude Code, Claude.ai (web), Claude Desktop, and Claude API
-- **Bilingual** — Chinese versions available separately ([中文版](README_zh.md))
-- **Modular** — Each skill is self-contained; install only what you need
-- **Extensible** — Scaffold new skills in seconds with the built-in generator
-- **PDF-Ready** — Upload a paper and start working instantly
 
 ---
 

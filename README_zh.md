@@ -17,9 +17,23 @@
 
 <br/>
 
-[English](README.md) · [中文](#-概述) · [安装](#-快速安装) · [使用方法](#-使用方法) · [贡献指南](#-贡献指南)
+[English](README.md) · [中文](#-概述) · [概述](#-概述) · [安装](#-快速安装) · [使用方法](#-使用方法) · [贡献指南](#-贡献指南)
 
 </div>
+
+---
+
+## 📖 概述
+
+**Research Skill Marketplace** 是一个面向科研人员、学术工作者和知识工作者的开源 Claude 技能合集。支持 **Claude Code**、**Claude.ai** 和 **Claude Desktop**。每个技能都是独立插件，中英文版本可分别安装。
+
+### 核心特性
+
+- **多平台** — 支持 Claude Code、Claude.ai（网页版）、Claude Desktop 和 Claude API
+- **双语支持** — 英文版本另见 [English README](README.md)
+- **模块化设计** — 各技能独立运作，按需安装
+- **快速扩展** — 内置脚手架工具，秒速创建新技能
+- **PDF 即传即用** — 上传论文即可开始处理
 
 ---
 
@@ -74,20 +88,6 @@ skill = client.beta.skills.create(
 ```
 
 完整 API 文档参见 [Skills API Guide](https://docs.claude.com/en/api/skills-guide)。
-
----
-
-## 📖 概述
-
-**Research Skill Marketplace** 是一个面向科研人员、学术工作者和知识工作者的开源 Claude 技能合集。支持 **Claude Code**、**Claude.ai** 和 **Claude Desktop**。每个技能都是独立插件，中英文版本可分别安装。
-
-### 核心特性
-
-- **多平台** — 支持 Claude Code、Claude.ai（网页版）、Claude Desktop 和 Claude API
-- **双语支持** — 英文版本另见 [English README](README.md)
-- **模块化设计** — 各技能独立运作，按需安装
-- **快速扩展** — 内置脚手架工具，秒速创建新技能
-- **PDF 即传即用** — 上传论文即可开始处理
 
 ---
 
