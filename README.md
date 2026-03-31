@@ -8,7 +8,7 @@
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Skill%20Plugin-blueviolet?logo=anthropic)](https://claude.ai/code)
 [![Made by CatVinci Studio](https://img.shields.io/badge/Made%20by-CatVinci%20Studio-ff69b4?logo=github)](https://github.com/CatVinci-Studio)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/CatVinci-Studio/Research-Skill-Marketplace/pulls)
-[![Skills](https://img.shields.io/badge/Skills-10-blue)]()
+[![Skills](https://img.shields.io/badge/Skills-5-blue)]()
 
 <br/>
 
@@ -36,19 +36,11 @@
 **Step 2:** Install the skills you need:
 
 ```bash
-# English skills
 /plugin install paper-analysis@catvinci-research-skills
 /plugin install paper-mindmap@catvinci-research-skills
 /plugin install paper-review@catvinci-research-skills
 /plugin install paper-promo@catvinci-research-skills
 /plugin install paper-podcast@catvinci-research-skills
-
-# 中文 skills
-/plugin install paper-analysis-zh@catvinci-research-skills
-/plugin install paper-mindmap-zh@catvinci-research-skills
-/plugin install paper-review-zh@catvinci-research-skills
-/plugin install paper-promo-zh@catvinci-research-skills
-/plugin install paper-podcast-zh@catvinci-research-skills
 ```
 
 Or browse and install interactively — select `Browse and install plugins` → `catvinci-research-skills` → pick the skills you want.
@@ -90,7 +82,7 @@ See the [Skills API Guide](https://docs.claude.com/en/api/skills-guide) for full
 ### Key Features
 
 - **Multi-Platform** — Works with Claude Code, Claude.ai (web), Claude Desktop, and Claude API
-- **Bilingual** — Every skill has independent English and Chinese versions
+- **Bilingual** — Chinese versions available separately ([中文版](README_zh.md))
 - **Modular** — Each skill is self-contained; install only what you need
 - **Extensible** — Scaffold new skills in seconds with the built-in generator
 - **PDF-Ready** — Upload a paper and start working instantly
@@ -127,19 +119,14 @@ Skills are triggered **automatically** based on your intent. Just describe what 
 | "Write a peer review for this paper" | 🔍 `paper-review` |
 | "Write a Twitter thread about this paper" | 📢 `paper-promo` |
 | "Turn this paper into a podcast" | 🎙️ `paper-podcast` |
-| "帮我深度分析这篇论文" | 📊 `paper-analysis-zh` |
-| "生成思维导图" | 🧠 `paper-mindmap-zh` |
-| "帮我写审稿意见" | 🔍 `paper-review-zh` |
-| "写一条推文宣传这篇论文" | 📢 `paper-promo-zh` |
-| "把这篇论文做成播客" | 🎙️ `paper-podcast-zh` |
 
 ---
 
 ## 🧰 Available Skills
 
 > 📚 **[Full skill documentation →](docs/skills.md)** for detailed output structures, trigger examples, and configuration options.
-
-### 🇺🇸 English
+>
+> Looking for Chinese versions? See [中文版 README](README_zh.md).
 
 | Skill | Description | Tags |
 |:--|:--|:--|
@@ -148,16 +135,6 @@ Skills are triggered **automatically** based on your intent. Just describe what 
 | 🔍 [`paper-review`](docs/skills.md#-paper-review--paper-review-zh) | Top-venue style peer review: Summary, Strengths, Weaknesses, Questions, Minor Comments, and Decision (1-10 score). | `review` `peer-review` `referee` |
 | 📢 [`paper-promo`](docs/skills.md#-paper-promo--paper-promo-zh) | Promotional content generator: Twitter/X thread, blog post (500-800 words), academic talk opener, or email summary. | `promo` `social-media` `blog` |
 | 🎙️ [`paper-podcast`](docs/skills.md#️-paper-podcast--paper-podcast-zh) | Podcast script generator: solo narration or dual-host dialog, short (5 min) or long (12 min), with optional MP3 audio via edge-tts MCP. | `podcast` `audio` `tts` |
-
-### 🇨🇳 中文
-
-| 技能 | 说明 | 标签 |
-|:--|:--|:--|
-| 📊 [`paper-analysis-zh`](docs/skills.md#-paper-analysis--paper-analysis-zh) | 论文深度分析：动机、方法设计、实验结果与学术意义的 7 部分完整解读。 | `分析` `深度解读` `学术` |
-| 🧠 [`paper-mindmap-zh`](docs/skills.md#-paper-mindmap--paper-mindmap-zh) | 基于 Mermaid 生成论文思维导图，涵盖问题、方法、实验、贡献与局限。可选方法流程图。 | `思维导图` `可视化` `流程图` |
-| 🔍 [`paper-review-zh`](docs/skills.md#-paper-review--paper-review-zh) | 顶会风格审稿意见：摘要、优点、弱点、问题、细节建议与总结决定（1-10 评分）。 | `审稿` `评审` `学术` |
-| 📢 [`paper-promo-zh`](docs/skills.md#-paper-promo--paper-promo-zh) | 论文宣传内容生成：推文、公众号/博客摘要（500-800字）、演讲开场白、邮件简报。 | `宣传` `公众号` `科普` |
-| 🎙️ [`paper-podcast-zh`](docs/skills.md#️-paper-podcast--paper-podcast-zh) | 播客脚本生成：单人解说或双人对话，短版（5分钟）或长版（12分钟），支持 edge-tts 生成 MP3。 | `播客` `音频` `科普` |
 
 ---
 

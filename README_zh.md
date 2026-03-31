@@ -2,17 +2,18 @@
 
 # 🏪 Research Skill Marketplace
 
-### Claude Code 学术研究技能市场
+### Claude 学术研究技能市场
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Skill%20Plugin-blueviolet?logo=anthropic)](https://claude.ai/code)
 [![Made by CatVinci Studio](https://img.shields.io/badge/Made%20by-CatVinci%20Studio-ff69b4?logo=github)](https://github.com/CatVinci-Studio)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/CatVinci-Studio/Research-Skill-Marketplace/pulls)
-[![Skills](https://img.shields.io/badge/Skills-1-blue)]()
+[![Skills](https://img.shields.io/badge/技能-5-blue)]()
 
 <br/>
 
-> 精选 Claude Code 学术技能合集，涵盖论文分析、科研效率等方向。
+> 精选 Claude 学术技能合集，涵盖论文分析、科研效率等方向。
+> 支持 Claude Code、Claude.ai 和 Claude Desktop。
 
 <br/>
 
@@ -24,22 +25,64 @@
 
 ## 📦 快速安装
 
+### Claude Code
+
+**第一步：** 注册市场：
+
 ```bash
-/install github:CatVinci-Studio/Research-Skill-Marketplace
+/plugin marketplace add CatVinci-Studio/Research-Skill-Marketplace
 ```
 
-> 在 Claude Code 中运行此命令即可安装所有可用技能。
+**第二步：** 安装你需要的技能：
+
+```bash
+/plugin install paper-analysis-zh@catvinci-research-skills
+/plugin install paper-mindmap-zh@catvinci-research-skills
+/plugin install paper-review-zh@catvinci-research-skills
+/plugin install paper-promo-zh@catvinci-research-skills
+/plugin install paper-podcast-zh@catvinci-research-skills
+```
+
+也可以交互式安装 — 选择 `Browse and install plugins` → `catvinci-research-skills` → 选择你需要的技能。
+
+### Claude.ai（网页版）/ Claude Desktop
+
+1. 前往 [Releases](https://github.com/CatVinci-Studio/Research-Skill-Marketplace/releases) 页面，下载你需要的 `.zip` 文件（如 `paper-analysis-zh.zip`）
+2. **Claude.ai**：进入 [claude.ai](https://claude.ai) → **设置** → **自定义** → **技能** → 点击 **"+"** → **上传技能** → 选择 `.zip` 文件
+3. **Claude Desktop**：打开 Claude Desktop → **设置** → **技能** → 上传 `.zip` 文件
+
+> 也可以 clone 仓库后自行打包：
+> ```bash
+> ./scripts/package-skill.sh plugins/zh/paper-analysis-zh   # 单个技能
+> ./scripts/package-skill.sh all                              # 全部技能
+> ```
+
+### Claude API
+
+```python
+from anthropic import Anthropic
+from anthropic.lib import files_from_dir
+
+client = Anthropic()
+skill = client.beta.skills.create(
+    display_title="论文深度分析",
+    files=files_from_dir("plugins/zh/paper-analysis-zh/skills/paper-analysis-zh"),
+    betas=["skills-2025-10-02"],
+)
+```
+
+完整 API 文档参见 [Skills API Guide](https://docs.claude.com/en/api/skills-guide)。
 
 ---
 
 ## 📖 概述
 
-**Research Skill Marketplace** 是一个面向科研人员、学术工作者和知识工作者的开源 Claude Code 技能合集。每个技能都是独立插件，原生支持中英双语。
+**Research Skill Marketplace** 是一个面向科研人员、学术工作者和知识工作者的开源 Claude 技能合集。支持 **Claude Code**、**Claude.ai** 和 **Claude Desktop**。每个技能都是独立插件，中英文版本可分别安装。
 
 ### 核心特性
 
-- **即装即用** — 安装后在 Claude Code 中直接使用
-- **中英双语** — 每个技能都有英文版和中文版
+- **多平台** — 支持 Claude Code、Claude.ai（网页版）、Claude Desktop 和 Claude API
+- **双语支持** — 英文版本另见 [English README](README.md)
 - **模块化设计** — 各技能独立运作，按需安装
 - **快速扩展** — 内置脚手架工具，秒速创建新技能
 - **PDF 即传即用** — 上传论文即可开始处理
@@ -50,24 +93,18 @@
 
 ### 前置要求
 
-- 已安装并运行 [Claude Code](https://claude.ai/code)
-- （可选）配置 [edge-tts MCP 服务](https://github.com/nicekid1/edge-tts-mcp)以支持播客音频生成
+- 任意 Claude 平台：[Claude Code](https://claude.ai/code)、[Claude.ai](https://claude.ai) 或 [Claude Desktop](https://claude.ai/download)
+- （可选）[edge-tts MCP](https://github.com/nicekid1/edge-tts-mcp) 用于播客音频生成（仅 Claude Code / Desktop）
 
-### 第一步：安装插件
+### 第一步：安装技能
 
-在 Claude Code 中运行以下命令：
-
-```bash
-/install github:CatVinci-Studio/Research-Skill-Marketplace
-```
-
-安装完成后，技能会自动注册，无需额外配置即可使用。
+参见上方[快速安装](#-快速安装)的各平台说明。安装完成后，技能会自动注册，无需额外配置。
 
 ### 第二步：提供论文
 
 你可以通过以下任意方式提供论文：
 
-- **上传 PDF** — 直接将 PDF 文件拖拽或粘贴到 Claude Code 中
+- **上传 PDF** — 直接将 PDF 文件拖拽或粘贴到 Claude 中
 - **粘贴文本** — 复制粘贴论文内容、摘要或 URL
 - **提及论文** — 直接提到论文名称或 arXiv ID
 
@@ -77,78 +114,27 @@
 
 | 你说的话 | 触发的技能 |
 |:--|:--|
-| "帮我读一下这篇论文" | 📄 `paper-glance`（全功能菜单） |
-| "深度分析这篇论文" | 📊 `paper-analysis` |
-| "生成这篇论文的思维导图" | 🧠 `paper-mindmap` |
-| "帮我写审稿意见" | 🔍 `paper-review` |
-| "写一条关于这篇论文的推文" | 📢 `paper-promo` |
-| "把这篇论文做成播客" | 🎙️ `paper-podcast` |
-
-你也可以触发 `paper-glance` 来获取一个交互式菜单，查看所有可用功能。
-
-### 第四步：交互式菜单（paper-glance）
-
-当 `paper-glance` 被触发时，你会看到一个交互式菜单：
-
-```
-请选择你想对这篇论文进行的操作：
-
-  1. 📊 深度分析     — 完整学术解读
-  2. 🧠 思维导图     — 基于 Mermaid 的可视化摘要
-  3. 🔍 审稿意见     — 结构化同行评审
-  4. 📢 宣传脚本     — 推文、博客、邮件
-  5. 🎙️ 播客音频     — 脚本 + 可选 MP3
-  0. 🌟 以上全部
-
-请输入选项 (0-5)：
-```
-
-选择编号运行对应模块，或选择 `0` 按顺序运行全部。
-
-### 语言切换
-
-- 技能会自动检测你的语言偏好
-- 英文输入触发英文输出；中文输入触发中文输出
-- 两个语言版本共享同一核心提取流程，确保质量一致
+| "帮我深度分析这篇论文" | 📊 `paper-analysis-zh` |
+| "生成思维导图" | 🧠 `paper-mindmap-zh` |
+| "帮我写审稿意见" | 🔍 `paper-review-zh` |
+| "写一条推文宣传这篇论文" | 📢 `paper-promo-zh` |
+| "把这篇论文做成播客" | 🎙️ `paper-podcast-zh` |
 
 ---
 
 ## 🧰 可用技能
 
-<table>
-<tr>
-<th>技能</th>
-<th>描述</th>
-<th>标签</th>
-</tr>
-<tr>
-<td>
+> 📚 **[完整技能文档 →](docs/skills.md)** 查看详细输出结构、触发示例和配置说明。
+>
+> 需要英文版？请参见 [English README](README.md)。
 
-### 📄 `paper-glance`
-
-</td>
-<td>
-
-论文全能处理工具：深度分析、思维导图、审稿意见、宣传脚本和播客音频，一应俱全。
-
-</td>
-<td>
-
-`分析` `思维导图` `审稿` `宣传` `播客` `论文` `学术`
-
-</td>
-</tr>
-</table>
-
-### 功能详解
-
-| # | 功能 | 说明 |
-|:-:|:--|:--|
-| 1 | 📊 **深度分析** | 7 段式学术报告，涵盖研究动机、方法设计、与先前工作对比、实验分析和应用前景 |
-| 2 | 🧠 **思维导图** | 基于 Mermaid 的思维导图，包含问题、方法、实验、贡献、局限性等分支，可选生成方法流程图 |
-| 3 | 🔍 **审稿意见** | 顶会风格同行评审：摘要、优点、缺点、问题、细节建议、评分决定（1-10 分制） |
-| 4 | 📢 **宣传脚本** | 可选格式：Twitter/X 推文（3-5 条）、博客文章（500-800 字）、学术报告开场白、邮件摘要 |
-| 5 | 🎙️ **播客音频** | 单人叙述或双主持人对话。短版（5 分钟）或长版（12 分钟）。可通过 edge-tts MCP 生成 MP3 |
+| 技能 | 说明 | 标签 |
+|:--|:--|:--|
+| 📊 [`paper-analysis-zh`](docs/skills.md#-paper-analysis--paper-analysis-zh) | 论文深度分析：动机、方法设计、实验结果与学术意义的 7 部分完整解读。 | `分析` `深度解读` `学术` |
+| 🧠 [`paper-mindmap-zh`](docs/skills.md#-paper-mindmap--paper-mindmap-zh) | 基于 Mermaid 生成论文思维导图，涵盖问题、方法、实验、贡献与局限。可选方法流程图。 | `思维导图` `可视化` `流程图` |
+| 🔍 [`paper-review-zh`](docs/skills.md#-paper-review--paper-review-zh) | 顶会风格审稿意见：摘要、优点、弱点、问题、细节建议与总结决定（1-10 评分）。 | `审稿` `评审` `学术` |
+| 📢 [`paper-promo-zh`](docs/skills.md#-paper-promo--paper-promo-zh) | 论文宣传内容生成：推文、公众号/博客摘要（500-800字）、演讲开场白、邮件简报。 | `宣传` `公众号` `科普` |
+| 🎙️ [`paper-podcast-zh`](docs/skills.md#️-paper-podcast--paper-podcast-zh) | 播客脚本生成：单人解说或双人对话，短版（5分钟）或长版（12分钟），支持 edge-tts 生成 MP3。 | `播客` `音频` `科普` |
 
 ---
 
@@ -159,20 +145,33 @@ Research-Skill-Marketplace
 ├── .claude-plugin/
 │   └── marketplace.json              # 市场注册表
 ├── plugins/
-│   └── <skill-name>/                 # 每个技能 = 一个插件
-│       ├── .claude-plugin/
-│       │   └── plugin.json           # 插件元数据
-│       └── skills/
-│           ├── <skill-name>/         # 英文版
-│           │   ├── SKILL.md          # 技能入口与触发规则
-│           │   ├── shared/           # 共享资源 (paper_core.md)
-│           │   └── modules/          # 功能模块 (01_analysis.md 等)
-│           └── <skill-name>-zh/      # 中文版
-│               ├── SKILL.md
-│               ├── shared/
-│               └── modules/
+│   ├── en/                           # 🇺🇸 英文版
+│   │   ├── paper-analysis/           # 📊 Deep Analysis
+│   │   ├── paper-mindmap/            # 🧠 Mindmap
+│   │   ├── paper-review/             # 🔍 Peer Review
+│   │   ├── paper-promo/              # 📢 Promo Scripts
+│   │   └── paper-podcast/            # 🎙️ Podcast
+│   └── zh/                           # 🇨🇳 中文版
+│       ├── paper-analysis-zh/        # 📊 深度分析
+│       ├── paper-mindmap-zh/         # 🧠 思维导图
+│       ├── paper-review-zh/          # 🔍 审稿意见
+│       ├── paper-promo-zh/           # 📢 宣传推广
+│       └── paper-podcast-zh/         # 🎙️ 播客音频
+│
+│   # 每个插件结构如下：
+│   # <plugin-name>/
+│   # ├── .claude-plugin/
+│   # │   └── plugin.json             # 插件元数据
+│   # └── skills/
+│   #     └── <skill-name>/
+│   #         ├── SKILL.md            # 技能指令
+│   #         └── shared/
+│   #             └── paper_core.md   # 论文提取 schema
+├── docs/
+│   └── skills.md                     # 📚 完整技能目录
 └── scripts/
-    └── new-skill.sh                  # 脚手架生成器
+    ├── new-skill.sh                  # 脚手架生成器
+    └── package-skill.sh              # ZIP 打包工具（用于 Claude.ai / Desktop）
 ```
 
 ---
