@@ -12,72 +12,72 @@
     {
       "name": "paper-analysis",
       "description": "Deep academic analysis tool for research papers: motivation, method design, experiments, and significance.",
-      "source": "./en/paper-analysis"
+      "source": "./plugins/en/paper-analysis"
     },
     {
       "name": "paper-mindmap",
       "description": "Generate Mermaid mindmaps and flowcharts from research papers.",
-      "source": "./en/paper-mindmap"
+      "source": "./plugins/en/paper-mindmap"
     },
     {
       "name": "paper-review",
       "description": "Generate structured peer review reports for research papers.",
-      "source": "./en/paper-review"
+      "source": "./plugins/en/paper-review"
     },
     {
       "name": "paper-promo",
       "description": "Create promotional content from research papers: tweets, blog posts, talk intros, email summaries.",
-      "source": "./en/paper-promo"
+      "source": "./plugins/en/paper-promo"
     },
     {
       "name": "paper-podcast",
       "description": "Transform research papers into podcast scripts with optional MP3 audio generation via edge-tts.",
-      "source": "./en/paper-podcast"
+      "source": "./plugins/en/paper-podcast"
     },
     {
       "name": "paper-analysis-zh",
       "description": "论文深度分析工具：动机、方法设计、实验结果与学术意义的完整解读。",
-      "source": "./zh/paper-analysis-zh"
+      "source": "./plugins/zh/paper-analysis-zh"
     },
     {
       "name": "paper-mindmap-zh",
       "description": "论文思维导图生成工具：基于 Mermaid 生成思维导图与方法流程图。",
-      "source": "./zh/paper-mindmap-zh"
+      "source": "./plugins/zh/paper-mindmap-zh"
     },
     {
       "name": "paper-review-zh",
       "description": "论文审稿意见生成工具：按顶会审稿格式输出结构化评审报告。",
-      "source": "./zh/paper-review-zh"
+      "source": "./plugins/zh/paper-review-zh"
     },
     {
       "name": "paper-promo-zh",
       "description": "论文宣传推广内容生成工具：推文、公众号摘要、演讲开场白、邮件简报。",
-      "source": "./zh/paper-promo-zh"
+      "source": "./plugins/zh/paper-promo-zh"
     },
     {
       "name": "paper-podcast-zh",
       "description": "论文播客脚本与音频生成工具：单人解说或双人对话，支持 edge-tts 生成 MP3。",
-      "source": "./zh/paper-podcast-zh"
+      "source": "./plugins/zh/paper-podcast-zh"
     },
     {
       "name": "rebuttal-write",
       "description": "Write academic rebuttals from scratch: strategy planning, point-by-point response, experiment checklist.",
-      "source": "./en/rebuttal-write"
+      "source": "./plugins/en/rebuttal-write"
     },
     {
       "name": "rebuttal-review",
       "description": "Audit existing rebuttal drafts: factual accuracy, argument completeness, tone, and revision priorities.",
-      "source": "./en/rebuttal-review"
+      "source": "./plugins/en/rebuttal-review"
     },
     {
       "name": "rebuttal-write-zh",
       "description": "学术会议 rebuttal 撰写助手：策略制定、逐条回复、补充实验清单。",
-      "source": "./zh/rebuttal-write-zh"
+      "source": "./plugins/zh/rebuttal-write-zh"
     },
     {
       "name": "rebuttal-review-zh",
       "description": "学术会议 rebuttal 审核助手：事实准确性、论证完整性、语气把控与修改优先级。",
-      "source": "./zh/rebuttal-review-zh"
+      "source": "./plugins/zh/rebuttal-review-zh"
     }
   ]
 }
