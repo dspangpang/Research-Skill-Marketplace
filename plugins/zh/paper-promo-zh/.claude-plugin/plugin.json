@@ -1,0 +1,10 @@
+{
+  "name": "paper-promo-zh",
+  "description": "论文宣传推广内容生成工具：推文、公众号摘要、演讲开场白、邮件简报。",
+  "version": "0.1.0",
+  "author": {
+    "name": "CatVinci Studio"
+  },
+  "license": "MIT",
+  "keywords": ["论文", "宣传", "推广", "公众号", "科普"]
+}

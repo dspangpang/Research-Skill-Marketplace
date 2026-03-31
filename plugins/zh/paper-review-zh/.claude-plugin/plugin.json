@@ -1,0 +1,10 @@
+{
+  "name": "paper-review-zh",
+  "description": "论文审稿意见生成工具：按顶会审稿格式输出结构化评审报告。",
+  "version": "0.1.0",
+  "author": {
+    "name": "CatVinci Studio"
+  },
+  "license": "MIT",
+  "keywords": ["论文", "审稿", "peer-review", "评审", "学术"]
+}

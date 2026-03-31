@@ -1,0 +1,10 @@
+{
+  "name": "paper-analysis",
+  "description": "Deep academic analysis tool for research papers: motivation, method design, experiments, and significance.",
+  "version": "0.1.0",
+  "author": {
+    "name": "CatVinci Studio"
+  },
+  "license": "MIT",
+  "keywords": ["paper", "research", "analysis", "academic", "deep-dive"]
+}

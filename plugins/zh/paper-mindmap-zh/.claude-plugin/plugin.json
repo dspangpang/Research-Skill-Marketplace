@@ -1,0 +1,10 @@
+{
+  "name": "paper-mindmap-zh",
+  "description": "论文思维导图生成工具：基于 Mermaid 生成思维导图与方法流程图。",
+  "version": "0.1.0",
+  "author": {
+    "name": "CatVinci Studio"
+  },
+  "license": "MIT",
+  "keywords": ["论文", "思维导图", "可视化", "mermaid", "流程图"]
+}

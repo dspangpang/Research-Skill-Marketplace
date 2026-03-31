@@ -1,0 +1,10 @@
+{
+  "name": "paper-podcast",
+  "description": "Transform research papers into podcast scripts with optional MP3 audio generation via edge-tts.",
+  "version": "0.1.0",
+  "author": {
+    "name": "CatVinci Studio"
+  },
+  "license": "MIT",
+  "keywords": ["paper", "podcast", "audio", "tts", "science-communication"]
+}

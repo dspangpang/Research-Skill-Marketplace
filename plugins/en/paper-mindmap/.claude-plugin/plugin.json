@@ -1,0 +1,10 @@
+{
+  "name": "paper-mindmap",
+  "description": "Generate Mermaid mindmaps and flowcharts from research papers.",
+  "version": "0.1.0",
+  "author": {
+    "name": "CatVinci Studio"
+  },
+  "license": "MIT",
+  "keywords": ["paper", "mindmap", "visualization", "mermaid", "flowchart"]
+}

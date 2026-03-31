@@ -1,0 +1,10 @@
+{
+  "name": "paper-analysis-zh",
+  "description": "论文深度分析工具：动机、方法设计、实验结果与学术意义的完整解读。",
+  "version": "0.1.0",
+  "author": {
+    "name": "CatVinci Studio"
+  },
+  "license": "MIT",
+  "keywords": ["论文", "分析", "学术", "深度解读", "research"]
+}
