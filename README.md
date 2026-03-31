@@ -139,7 +139,7 @@ Skills are triggered **automatically** based on your intent. Just describe what 
 
 > 📚 **[Full skill documentation →](docs/skills.md)** for detailed output structures, trigger examples, and configuration options.
 
-### 🇬🇧 English
+### 🇺🇸 English
 
 | Skill | Description | Tags |
 |:--|:--|:--|
@@ -168,7 +168,7 @@ Research-Skill-Marketplace
 ├── .claude-plugin/
 │   └── marketplace.json              # Marketplace registry
 ├── plugins/
-│   ├── en/                           # 🇬🇧 English versions
+│   ├── en/                           # 🇺🇸 English versions
 │   │   ├── paper-analysis/           # 📊 Deep Analysis
 │   │   ├── paper-mindmap/            # 🧠 Mindmap
 │   │   ├── paper-review/             # 🔍 Peer Review
