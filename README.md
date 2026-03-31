@@ -141,37 +141,11 @@ Skills are triggered **automatically** based on your intent. Just describe what 
 ## 🗂️ Project Structure
 
 ```
-Research-Skill-Marketplace
-├── .claude-plugin/
-│   └── marketplace.json              # Marketplace registry
 ├── plugins/
-│   ├── en/                           # 🇺🇸 English versions
-│   │   ├── paper-analysis/           # 📊 Deep Analysis
-│   │   ├── paper-mindmap/            # 🧠 Mindmap
-│   │   ├── paper-review/             # 🔍 Peer Review
-│   │   ├── paper-promo/              # 📢 Promo Scripts
-│   │   └── paper-podcast/            # 🎙️ Podcast
-│   └── zh/                           # 🇨🇳 中文版
-│       ├── paper-analysis-zh/        # 📊 深度分析
-│       ├── paper-mindmap-zh/         # 🧠 思维导图
-│       ├── paper-review-zh/          # 🔍 审稿意见
-│       ├── paper-promo-zh/           # 📢 宣传推广
-│       └── paper-podcast-zh/         # 🎙️ 播客音频
-│
-│   # Each plugin follows this structure:
-│   # <plugin-name>/
-│   # ├── .claude-plugin/
-│   # │   └── plugin.json             # Plugin metadata
-│   # └── skills/
-│   #     └── <skill-name>/
-│   #         ├── SKILL.md            # Skill instructions
-│   #         └── shared/
-│   #             └── paper_core.md   # Paper extraction schema
-├── docs/
-│   └── skills.md                     # 📚 Full skill catalog
-└── scripts/
-    ├── new-skill.sh                  # Scaffold generator
-    └── package-skill.sh              # ZIP packager for Claude.ai / Desktop
+│   ├── en/                 # 🇺🇸 English skills
+│   └── zh/                 # 🇨🇳 中文技能
+├── docs/                   # 📚 Skill catalog
+└── scripts/                # 🛠️ Scaffold & packaging tools
 ```
 
 ---

@@ -141,37 +141,11 @@ skill = client.beta.skills.create(
 ## 🗂️ 项目结构
 
 ```
-Research-Skill-Marketplace
-├── .claude-plugin/
-│   └── marketplace.json              # 市场注册表
 ├── plugins/
-│   ├── en/                           # 🇺🇸 英文版
-│   │   ├── paper-analysis/           # 📊 Deep Analysis
-│   │   ├── paper-mindmap/            # 🧠 Mindmap
-│   │   ├── paper-review/             # 🔍 Peer Review
-│   │   ├── paper-promo/              # 📢 Promo Scripts
-│   │   └── paper-podcast/            # 🎙️ Podcast
-│   └── zh/                           # 🇨🇳 中文版
-│       ├── paper-analysis-zh/        # 📊 深度分析
-│       ├── paper-mindmap-zh/         # 🧠 思维导图
-│       ├── paper-review-zh/          # 🔍 审稿意见
-│       ├── paper-promo-zh/           # 📢 宣传推广
-│       └── paper-podcast-zh/         # 🎙️ 播客音频
-│
-│   # 每个插件结构如下：
-│   # <plugin-name>/
-│   # ├── .claude-plugin/
-│   # │   └── plugin.json             # 插件元数据
-│   # └── skills/
-│   #     └── <skill-name>/
-│   #         ├── SKILL.md            # 技能指令
-│   #         └── shared/
-│   #             └── paper_core.md   # 论文提取 schema
-├── docs/
-│   └── skills.md                     # 📚 完整技能目录
-└── scripts/
-    ├── new-skill.sh                  # 脚手架生成器
-    └── package-skill.sh              # ZIP 打包工具（用于 Claude.ai / Desktop）
+│   ├── en/                 # 🇺🇸 英文技能
+│   └── zh/                 # 🇨🇳 中文技能
+├── docs/                   # 📚 技能目录
+└── scripts/                # 🛠️ 脚手架与打包工具
 ```
 
 ---
