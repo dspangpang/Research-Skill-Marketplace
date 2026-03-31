@@ -1,0 +1,10 @@
+{
+  "name": "rebuttal-review-zh",
+  "description": "学术会议 rebuttal 审核助手：事实准确性、论证完整性、语气把控与修改优先级。",
+  "version": "0.1.0",
+  "author": {
+    "name": "CatVinci Studio"
+  },
+  "license": "MIT",
+  "keywords": ["rebuttal", "审核", "检查", "学术", "审稿"]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "rebuttal-write",
+  "description": "Write academic rebuttals from scratch: strategy planning, point-by-point response, experiment checklist.",
+  "version": "0.1.0",
+  "author": {
+    "name": "CatVinci Studio"
+  },
+  "license": "MIT",
+  "keywords": ["rebuttal", "writing", "response", "academic", "peer-review"]
+}

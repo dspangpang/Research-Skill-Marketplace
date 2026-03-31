@@ -1,0 +1,10 @@
+{
+  "name": "rebuttal-write-zh",
+  "description": "学术会议 rebuttal 撰写助手：策略制定、逐条回复、补充实验清单。",
+  "version": "0.1.0",
+  "author": {
+    "name": "CatVinci Studio"
+  },
+  "license": "MIT",
+  "keywords": ["rebuttal", "撰写", "回复", "学术", "审稿"]
+}

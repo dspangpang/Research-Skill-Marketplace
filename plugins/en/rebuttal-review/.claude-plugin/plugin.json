@@ -1,0 +1,10 @@
+{
+  "name": "rebuttal-review",
+  "description": "Audit existing rebuttal drafts: factual accuracy, argument completeness, tone, and revision priorities.",
+  "version": "0.1.0",
+  "author": {
+    "name": "CatVinci Studio"
+  },
+  "license": "MIT",
+  "keywords": ["rebuttal", "audit", "review", "academic", "peer-review"]
+}
