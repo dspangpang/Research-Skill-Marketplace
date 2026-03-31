@@ -52,3 +52,44 @@ Generate podcast scripts with optional MP3 audio via [edge-tts MCP](https://gith
 - 🎤 Solo narration / 单人解说
 - 🎭 Dual-host dialog / 双人对话
 - Short (~5 min) or Long (~12 min) / 短版或长版
+
+---
+
+## 📝 rebuttal-write / rebuttal-write-zh
+
+**Rebuttal Writing Assistant / Rebuttal 撰写助手**
+
+Write academic rebuttals from scratch with a structured workflow:
+
+从头撰写学术会议 rebuttal，完整流程：
+
+1. Material collection / 材料收集
+2. Deep paper understanding / 深度理解论文
+3. Reviewer comment analysis / 分析审稿意见
+4. Response strategy planning / 制定回复策略
+5. Point-by-point rebuttal writing / 逐条撰写 rebuttal
+6. Supplementary experiment checklist / 整理补充实验清单
+
+---
+
+## 🔎 rebuttal-review / rebuttal-review-zh
+
+**Rebuttal Audit Assistant / Rebuttal 审核助手**
+
+Audit existing rebuttal drafts across 7 dimensions:
+
+从 7 个维度审核已有 rebuttal 草稿：
+
+| Priority | Dimension / 维度 | Description / 说明 |
+|----------|------------------|---------------------|
+| 1 | Factual Accuracy / 事实准确性 | Data and citations match the paper / 数据引用与论文一致 |
+| 2 | Responsiveness / 回答针对性 | Each reply addresses the actual concern / 回复是否对症下药 |
+| 3 | Argument Completeness / 论证完整性 | Evidence chain is complete / 证据链条是否完整 |
+| 4 | Tone / 语气 | Professional, balanced, no presumption / 专业不卑不亢 |
+| 5 | Self-containedness / 自包含性 | Reviewer doesn't need to flip back / 无需翻回论文 |
+| 6 | Format / 格式与表达 | Precise wording, appropriate length / 措辞精准篇幅合理 |
+| 7 | Strategy / 论证策略 | Follows advanced argumentation principles / 遵循高级论证原则 |
+
+Outputs a prioritized audit report (must fix / should fix / optional polish) with optional revised version.
+
+输出分级审核报告（必须修改 / 建议修改 / 可选优化），可选输出修改后版本。

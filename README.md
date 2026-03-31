@@ -8,7 +8,7 @@
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Skill%20Plugin-blueviolet?logo=anthropic)](https://claude.ai/code)
 [![Made by CatVinci Studio](https://img.shields.io/badge/Made%20by-CatVinci%20Studio-ff69b4?logo=github)](https://github.com/CatVinci-Studio)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/CatVinci-Studio/Research-Skill-Marketplace/pulls)
-[![Skills](https://img.shields.io/badge/Skills-5-blue)]()
+[![Skills](https://img.shields.io/badge/Skills-7-blue)]()
 
 <br/>
 
@@ -41,6 +41,8 @@
 /plugin install paper-review@catvinci-research-skills
 /plugin install paper-promo@catvinci-research-skills
 /plugin install paper-podcast@catvinci-research-skills
+/plugin install rebuttal-write@catvinci-research-skills
+/plugin install rebuttal-review@catvinci-research-skills
 ```
 
 Or browse and install interactively — select `Browse and install plugins` → `catvinci-research-skills` → pick the skills you want.
@@ -119,6 +121,8 @@ Skills are triggered **automatically** based on your intent. Just describe what 
 | "Write a peer review for this paper" | 🔍 `paper-review` |
 | "Write a Twitter thread about this paper" | 📢 `paper-promo` |
 | "Turn this paper into a podcast" | 🎙️ `paper-podcast` |
+| "Help me write a rebuttal" | 📝 `rebuttal-write` |
+| "Review my rebuttal draft" | 🔎 `rebuttal-review` |
 
 ---
 
@@ -135,6 +139,8 @@ Skills are triggered **automatically** based on your intent. Just describe what 
 | 🔍 [`paper-review`](docs/skills.md#-paper-review--paper-review-zh) | Top-venue style peer review: Summary, Strengths, Weaknesses, Questions, Minor Comments, and Decision (1-10 score). | `review` `peer-review` `referee` |
 | 📢 [`paper-promo`](docs/skills.md#-paper-promo--paper-promo-zh) | Promotional content generator: Twitter/X thread, blog post (500-800 words), academic talk opener, or email summary. | `promo` `social-media` `blog` |
 | 🎙️ [`paper-podcast`](docs/skills.md#️-paper-podcast--paper-podcast-zh) | Podcast script generator: solo narration or dual-host dialog, short (5 min) or long (12 min), with optional MP3 audio via edge-tts MCP. | `podcast` `audio` `tts` |
+| 📝 [`rebuttal-write`](docs/skills.md#-rebuttal-write--rebuttal-write-zh) | Write academic rebuttals from scratch: strategy planning, point-by-point response, experiment checklist. | `rebuttal` `writing` `response` |
+| 🔎 [`rebuttal-review`](docs/skills.md#-rebuttal-review--rebuttal-review-zh) | Audit existing rebuttal drafts: factual accuracy, argument completeness, tone, and revision priorities. | `rebuttal` `audit` `review` |
 
 ---
 

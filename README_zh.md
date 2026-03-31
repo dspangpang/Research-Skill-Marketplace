@@ -8,7 +8,7 @@
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Skill%20Plugin-blueviolet?logo=anthropic)](https://claude.ai/code)
 [![Made by CatVinci Studio](https://img.shields.io/badge/Made%20by-CatVinci%20Studio-ff69b4?logo=github)](https://github.com/CatVinci-Studio)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/CatVinci-Studio/Research-Skill-Marketplace/pulls)
-[![Skills](https://img.shields.io/badge/技能-5-blue)]()
+[![Skills](https://img.shields.io/badge/技能-7-blue)]()
 
 <br/>
 
@@ -41,6 +41,8 @@
 /plugin install paper-review-zh@catvinci-research-skills
 /plugin install paper-promo-zh@catvinci-research-skills
 /plugin install paper-podcast-zh@catvinci-research-skills
+/plugin install rebuttal-write-zh@catvinci-research-skills
+/plugin install rebuttal-review-zh@catvinci-research-skills
 ```
 
 也可以交互式安装 — 选择 `Browse and install plugins` → `catvinci-research-skills` → 选择你需要的技能。
@@ -119,6 +121,8 @@ skill = client.beta.skills.create(
 | "帮我写审稿意见" | 🔍 `paper-review-zh` |
 | "写一条推文宣传这篇论文" | 📢 `paper-promo-zh` |
 | "把这篇论文做成播客" | 🎙️ `paper-podcast-zh` |
+| "帮我写 rebuttal" | 📝 `rebuttal-write-zh` |
+| "帮我审一下 rebuttal 草稿" | 🔎 `rebuttal-review-zh` |
 
 ---
 
@@ -135,6 +139,8 @@ skill = client.beta.skills.create(
 | 🔍 [`paper-review-zh`](docs/skills.md#-paper-review--paper-review-zh) | 顶会风格审稿意见：摘要、优点、弱点、问题、细节建议与总结决定（1-10 评分）。 | `审稿` `评审` `学术` |
 | 📢 [`paper-promo-zh`](docs/skills.md#-paper-promo--paper-promo-zh) | 论文宣传内容生成：推文、公众号/博客摘要（500-800字）、演讲开场白、邮件简报。 | `宣传` `公众号` `科普` |
 | 🎙️ [`paper-podcast-zh`](docs/skills.md#️-paper-podcast--paper-podcast-zh) | 播客脚本生成：单人解说或双人对话，短版（5分钟）或长版（12分钟），支持 edge-tts 生成 MP3。 | `播客` `音频` `科普` |
+| 📝 [`rebuttal-write-zh`](docs/skills.md#-rebuttal-write--rebuttal-write-zh) | Rebuttal 撰写助手：策略制定、逐条回复、补充实验清单。 | `rebuttal` `撰写` `回复` |
+| 🔎 [`rebuttal-review-zh`](docs/skills.md#-rebuttal-review--rebuttal-review-zh) | Rebuttal 审核助手：事实准确性、论证完整性、语气把控与修改优先级。 | `rebuttal` `审核` `检查` |
 
 ---
 
