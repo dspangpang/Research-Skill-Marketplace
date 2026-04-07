@@ -1,15 +1,12 @@
 ---
 name: paper-analysis-zh
-description: "论文深度分析工具。每当用户上传论文 PDF 并要求"分析"、"深度解读"、"帮我看看这篇论文讲了什么"、"详细分析一下"时触发。也包括用户说"解读这篇论文"、"这篇论文的方法是什么"、"帮我理解这篇论文"等场景。即使用户只说"帮我看看这篇论文"也应该触发。"
+description: "论文深度分析工具。用户上传论文 PDF、摘要或正文，并要求分析、深度解读、理解方法、解释实验或全面看懂论文时触发。"
 ---
 
 # Paper Analysis — 论文深度分析工具
 
-> **工具适配说明**：本 Skill 中"读取文件"操作在不同环境下使用不同工具：
-> - **Claude Desktop**：使用 `view` 工具，路径前缀为 `/mnt/skills/user/paper-analysis-zh/`
-> - **Claude Code**：使用 `Read` 工具，路径前缀为 `${CLAUDE_SKILL_DIR}/`
->
-> 请根据当前运行环境自动选择正确的工具和路径。下文统一以 `${CLAUDE_SKILL_DIR}/` 表示文件路径。
+> **运行说明**：当本 Skill 需要读取附带参考文件时，直接从当前 skill 目录读取。下文路径均相对于该 skill 根目录。
+> **PDF 解析约定**：当输入是 PDF 时，必须先使用 `marker` 将 PDF 转成 Markdown，再基于 Markdown 内容构建分析；不要直接跳过解析步骤凭 PDF 页面截图或零散文本做总结。
 
 ## 第一步：前置检查
 
@@ -20,11 +17,84 @@ description: "论文深度分析工具。每当用户上传论文 PDF 并要求"
 
 ---
 
-## 第二步：理解论文
+## 第二步：PDF 预处理（仅当输入是 PDF）
 
-使用 `Read` 工具读取 `${CLAUDE_SKILL_DIR}/shared/paper_core.md`，按照其中的提取框架在内部构建 `PAPER_CORE`。
+如果用户提供的是 PDF 文件，先执行 PDF → Markdown 解析，再进入论文理解阶段。
+
+### 2.1 解析工具
+
+- 固定使用 `marker` 工具链，不换成其他 PDF 提取器
+- 当前环境路径：`/Users/jzz/work_place/marker_env`
+- 优先命令：`/Users/jzz/work_place/marker_env/bin/marker_single`
+- 原因：`marker` 对公式、版面和学术论文结构的保留通常优于普通文本提取，后续更适合交给 LLM 分析
+
+### 2.2 标准调用方式
+
+对单个 PDF，使用如下命令：
+
+```bash
+/Users/jzz/work_place/marker_env/bin/marker_single <pdf_path> \
+  --output_format markdown \
+  --output_dir <output_dir>
+```
+
+常用增强参数：
+
+- `--page_range "0,5-10,20"`：只解析指定页码或页范围
+- `--force_ocr`：强制整篇 OCR；当 PDF 自带文本层质量差、公式内联错乱时优先考虑
+- `--strip_existing_ocr`：去掉原 PDF 中已有但质量差的 OCR 文本，再重新 OCR
+- `--use_llm`：启用 marker 的 hybrid mode，提高表格、多页表格、inline math 等复杂区域质量
+- `--disable_image_extraction`：不导出图片；如果当前任务只做论文理解、且不需要图像文件，可考虑开启
+
+示例：
+
+```bash
+/Users/jzz/work_place/marker_env/bin/marker_single /path/to/paper.pdf \
+  --output_format markdown \
+  --output_dir /tmp/marker_out \
+  --force_ocr
+```
+
+如果后续确实需要进一步提升复杂表格和公式区域质量，可以使用：
+
+```bash
+/Users/jzz/work_place/marker_env/bin/marker_single /path/to/paper.pdf \
+  --output_format markdown \
+  --output_dir /tmp/marker_out \
+  --use_llm \
+  --force_ocr
+```
+
+### 2.2.1 批量模式与其他入口
+
+- `marker <input_folder>`：批量处理整个目录，支持与 `marker_single` 类似的选项
+- `marker_chunk_convert <in_folder> <out_folder>`：多 GPU / 分块批量转换
+- `marker_gui`：交互式界面，适合手动试跑
+
+但对当前论文分析 skill，默认只使用 `marker_single` 处理单篇 PDF。
+
+### 2.3 读取规则
+
+- 解析成功后，优先读取 `marker` 生成的 Markdown 文件内容
+- 公式、表格、章节标题、图注等信息以生成的 Markdown 为准
+- 若 Markdown 中个别位置明显解析异常，可回看原 PDF 对该局部交叉核对，但**最终分析主输入仍应是 Markdown**
+- 若输入不是 PDF，而是用户直接粘贴的摘要/正文，则跳过本步骤，直接进入下一步
+
+### 2.4 失败与降级处理
+
+- 若 `marker_single` 执行失败，先报告具体失败原因
+- 未经说明，不要自动切换到其他 PDF 解析工具产出最终分析
+- 可以提示用户检查 PDF 路径、环境依赖或重新上传文件
+
+---
+
+## 第三步：理解论文
+
+读取 `shared/paper_core.md`，按照其中的提取框架在内部构建 `PAPER_CORE`。
 
 这一步**静默完成，不向用户展示提取过程**。
+
+如果输入来自 PDF，则这里读取的是上一步由 `marker` 生成的 Markdown，而不是未经结构化处理的 PDF 原始内容。
 
 **字段缺失处理规则**：
 - `title` 缺失 → 用"未知标题"代替
@@ -34,7 +104,7 @@ description: "论文深度分析工具。每当用户上传论文 PDF 并要求"
 
 ---
 
-## 第三步：生成深度分析报告
+## 第四步：生成深度分析报告
 
 基于 `PAPER_CORE`，输出完整的学术分析报告。面向研究者，风格专业严谨。
 

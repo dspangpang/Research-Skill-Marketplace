@@ -39,6 +39,26 @@
 
 ## 📦 Quick Install
 
+### Codex
+
+This repository can be made Codex-compatible by generating `.codex-plugin` manifests
+from the existing Claude plugin metadata:
+
+```bash
+cd /Users/jzz/work_place
+git clone https://github.com/CatVinci-Studio/Research-Skill-Marketplace.git
+cd /Users/jzz/work_place/Research-Skill-Marketplace
+python3 scripts/sync_codex_marketplace.py
+```
+
+This creates:
+
+- `.agents/plugins/marketplace.json`
+- `plugins/*/*/.codex-plugin/plugin.json`
+
+The generation step preserves the existing Claude layout and adds a Codex compatibility
+layer on top, which keeps future upstream merges straightforward.
+
 ### Claude Code
 
 **Step 1:** Register the marketplace:

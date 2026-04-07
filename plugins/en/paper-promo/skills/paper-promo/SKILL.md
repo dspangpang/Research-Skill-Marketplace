@@ -5,11 +5,7 @@ description: "Create promotional content from research papers. TRIGGER when: use
 
 # Paper Promo — Research Promotion Content Generator
 
-> **Tool Compatibility Note**: The "read file" operations in this skill use different tools depending on the environment:
-> - **Claude Desktop**: Use the `view` tool with path prefix `/mnt/skills/user/paper-promo/`
-> - **Claude Code**: Use the `Read` tool with path prefix `${CLAUDE_SKILL_DIR}/`
->
-> Automatically select the correct tool and path based on the current runtime environment. Paths below use `${CLAUDE_SKILL_DIR}/` as a unified placeholder.
+> **Runtime Note**: When this skill needs bundled references, read files from this skill's own directory. Paths below are relative to the skill root.
 
 ## Step 1: Pre-check
 
@@ -22,7 +18,7 @@ Check whether the user has provided paper content:
 
 ## Step 2: Understand the Paper
 
-Use the `Read` tool to read `${CLAUDE_SKILL_DIR}/shared/paper_core.md`, and internally construct `PAPER_CORE` following the extraction schema.
+Read `shared/paper_core.md` from this skill bundle, and internally construct `PAPER_CORE` following the extraction schema.
 
 This step is **completed silently — do not show the extraction process to the user**.
 

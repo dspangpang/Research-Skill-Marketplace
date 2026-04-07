@@ -1,0 +1,38 @@
+{
+  "name": "rebuttal-write",
+  "version": "0.1.0",
+  "description": "Write academic rebuttals from scratch: strategy planning, point-by-point response, experiment checklist.",
+  "author": {
+    "name": "CatVinci Studio",
+    "url": "https://github.com/CatVinci-Studio"
+  },
+  "homepage": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "repository": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "license": "MIT",
+  "keywords": [
+    "rebuttal",
+    "writing",
+    "response",
+    "academic",
+    "peer-review"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Rebuttal Write",
+    "shortDescription": "Write academic rebuttals from scratch: strategy planning, point-by-point response, experiment checklist.",
+    "longDescription": "Write academic rebuttals from scratch: strategy planning, point-by-point response, experiment checklist. This Codex manifest is generated from the existing Claude plugin definition so the same plugin folder can be used in Codex.",
+    "developerName": "CatVinci Studio",
+    "category": "Research",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+    "defaultPrompt": [
+      "Help me write a rebuttal.",
+      "Draft point-by-point rebuttal responses.",
+      "Plan a rebuttal strategy for these reviews."
+    ],
+    "brandColor": "#2563EB"
+  }
+}

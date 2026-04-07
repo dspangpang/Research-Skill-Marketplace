@@ -1,15 +1,11 @@
 ---
 name: paper-mindmap-zh
-description: "论文思维导图生成工具。每当用户上传论文并要求生成"思维导图"、"脑图"、"可视化"、"画个图"、"论文结构图"、"流程图"时触发。也包括用户说"帮我画一下这篇论文的结构"、"用导图展示一下"、"visualize this paper"等场景。"
+description: "论文思维导图生成工具。用户上传论文并要求生成思维导图、脑图、可视化结构图、方法流程图或用图展示论文结构时触发。"
 ---
 
 # Paper Mindmap — 论文思维导图生成工具
 
-> **工具适配说明**：本 Skill 中"读取文件"操作在不同环境下使用不同工具：
-> - **Claude Desktop**：使用 `view` 工具，路径前缀为 `/mnt/skills/user/paper-mindmap-zh/`
-> - **Claude Code**：使用 `Read` 工具，路径前缀为 `${CLAUDE_SKILL_DIR}/`
->
-> 请根据当前运行环境自动选择正确的工具和路径。下文统一以 `${CLAUDE_SKILL_DIR}/` 表示文件路径。
+> **运行说明**：当本 Skill 需要读取附带参考文件时，直接从当前 skill 目录读取。下文路径均相对于该 skill 根目录。
 
 ## 第一步：前置检查
 
@@ -22,7 +18,7 @@ description: "论文思维导图生成工具。每当用户上传论文并要求
 
 ## 第二步：理解论文
 
-使用 `Read` 工具读取 `${CLAUDE_SKILL_DIR}/shared/paper_core.md`，按照其中的提取框架在内部构建 `PAPER_CORE`。
+读取 `shared/paper_core.md`，按照其中的提取框架在内部构建 `PAPER_CORE`。
 
 这一步**静默完成，不向用户展示提取过程**。
 

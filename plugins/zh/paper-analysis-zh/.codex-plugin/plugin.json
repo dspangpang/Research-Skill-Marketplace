@@ -1,0 +1,38 @@
+{
+  "name": "paper-analysis-zh",
+  "version": "0.1.0",
+  "description": "论文深度分析工具：动机、方法设计、实验结果与学术意义的完整解读。",
+  "author": {
+    "name": "CatVinci Studio",
+    "url": "https://github.com/CatVinci-Studio"
+  },
+  "homepage": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "repository": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "license": "MIT",
+  "keywords": [
+    "论文",
+    "分析",
+    "学术",
+    "深度解读",
+    "research"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Paper Analysis (ZH)",
+    "shortDescription": "论文深度分析工具：动机、方法设计、实验结果与学术意义的完整解读。",
+    "longDescription": "论文深度分析工具：动机、方法设计、实验结果与学术意义的完整解读。 This Codex manifest is generated from the existing Claude plugin definition so the same plugin folder can be used in Codex.",
+    "developerName": "CatVinci Studio",
+    "category": "Research",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+    "defaultPrompt": [
+      "深度分析这篇论文。",
+      "详细解释这篇论文的方法和实验。",
+      "用研究者视角解读这篇论文。"
+    ],
+    "brandColor": "#2563EB"
+  }
+}

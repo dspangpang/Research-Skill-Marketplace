@@ -1,0 +1,38 @@
+{
+  "name": "paper-promo-zh",
+  "version": "0.1.0",
+  "description": "论文宣传推广内容生成工具：推文、公众号摘要、演讲开场白、邮件简报。",
+  "author": {
+    "name": "CatVinci Studio",
+    "url": "https://github.com/CatVinci-Studio"
+  },
+  "homepage": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "repository": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "license": "MIT",
+  "keywords": [
+    "论文",
+    "宣传",
+    "推广",
+    "公众号",
+    "科普"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Paper Promo (ZH)",
+    "shortDescription": "论文宣传推广内容生成工具：推文、公众号摘要、演讲开场白、邮件简报。",
+    "longDescription": "论文宣传推广内容生成工具：推文、公众号摘要、演讲开场白、邮件简报。 This Codex manifest is generated from the existing Claude plugin definition so the same plugin folder can be used in Codex.",
+    "developerName": "CatVinci Studio",
+    "category": "Research",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+    "defaultPrompt": [
+      "把这篇论文写成宣传文案。",
+      "为这篇论文写公众号摘要。",
+      "生成这篇论文的演讲开场白。"
+    ],
+    "brandColor": "#2563EB"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "paper-podcast",
+  "version": "0.1.0",
+  "description": "Transform research papers into podcast scripts with optional MP3 audio generation via edge-tts.",
+  "author": {
+    "name": "CatVinci Studio",
+    "url": "https://github.com/CatVinci-Studio"
+  },
+  "homepage": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "repository": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "license": "MIT",
+  "keywords": [
+    "paper",
+    "podcast",
+    "audio",
+    "tts",
+    "science-communication"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Paper Podcast",
+    "shortDescription": "Transform research papers into podcast scripts with optional MP3 audio generation via edge-tts.",
+    "longDescription": "Transform research papers into podcast scripts with optional MP3 audio generation via edge-tts. This Codex manifest is generated from the existing Claude plugin definition so the same plugin folder can be used in Codex.",
+    "developerName": "CatVinci Studio",
+    "category": "Research",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+    "defaultPrompt": [
+      "Turn this paper into a podcast script.",
+      "Generate a short podcast episode from this paper.",
+      "Write a two-host discussion for this paper."
+    ],
+    "brandColor": "#2563EB"
+  }
+}

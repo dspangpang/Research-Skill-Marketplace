@@ -5,11 +5,7 @@ description: "学术会议 rebuttal 撰写助手，从头写 rebuttal。当用�
 
 # Rebuttal Write — 学术会议 Rebuttal 撰写助手
 
-> **工具适配说明**：本 Skill 中"读取文件"操作在不同环境下使用不同工具：
-> - **Claude Desktop**：使用 `view` 工具，路径前缀为 `/mnt/skills/user/rebuttal-write-zh/`
-> - **Claude Code**：使用 `Read` 工具，路径前缀为 `${CLAUDE_SKILL_DIR}/`
->
-> 请根据当前运行环境自动选择正确的工具和路径。下文统一以 `${CLAUDE_SKILL_DIR}/` 表示文件路径。
+> **运行说明**：当本 Skill 需要读取附带参考文件时，直接从当前 skill 目录读取。下文路径均相对于该 skill 根目录。
 
 ## 核心原则
 
@@ -19,7 +15,7 @@ description: "学术会议 rebuttal 撰写助手，从头写 rebuttal。当用�
 
 ## Step 0：读取共享规则
 
-使用 `Read` 工具读取 `${CLAUDE_SKILL_DIR}/shared/rebuttal_core.md`，加载论文理解框架、审稿意见分析框架、撰写规则与格式规范。
+读取 `shared/rebuttal_core.md`，加载论文理解框架、审稿意见分析框架、撰写规则与格式规范。
 
 此步骤**静默完成，不向用户展示**。
 

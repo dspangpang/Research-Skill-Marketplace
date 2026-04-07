@@ -1,0 +1,38 @@
+{
+  "name": "paper-promo",
+  "version": "0.1.0",
+  "description": "Create promotional content from research papers: tweets, blog posts, talk intros, email summaries.",
+  "author": {
+    "name": "CatVinci Studio",
+    "url": "https://github.com/CatVinci-Studio"
+  },
+  "homepage": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "repository": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "license": "MIT",
+  "keywords": [
+    "paper",
+    "promotion",
+    "social-media",
+    "blog",
+    "science-communication"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Paper Promo",
+    "shortDescription": "Create promotional content from research papers: tweets, blog posts, talk intros, email summaries.",
+    "longDescription": "Create promotional content from research papers: tweets, blog posts, talk intros, email summaries. This Codex manifest is generated from the existing Claude plugin definition so the same plugin folder can be used in Codex.",
+    "developerName": "CatVinci Studio",
+    "category": "Research",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+    "defaultPrompt": [
+      "Turn this paper into a social post.",
+      "Write a blog summary for this paper.",
+      "Draft a talk opener for this paper."
+    ],
+    "brandColor": "#2563EB"
+  }
+}

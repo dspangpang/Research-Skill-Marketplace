@@ -1,0 +1,176 @@
+{
+  "name": "catvinci-research-skills",
+  "interface": {
+    "displayName": "CatVinci Research Skills for Codex"
+  },
+  "plugins": [
+    {
+      "name": "paper-analysis",
+      "source": {
+        "source": "local",
+        "path": "./plugins/en/paper-analysis"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Research"
+    },
+    {
+      "name": "paper-mindmap",
+      "source": {
+        "source": "local",
+        "path": "./plugins/en/paper-mindmap"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Research"
+    },
+    {
+      "name": "paper-review",
+      "source": {
+        "source": "local",
+        "path": "./plugins/en/paper-review"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Research"
+    },
+    {
+      "name": "paper-promo",
+      "source": {
+        "source": "local",
+        "path": "./plugins/en/paper-promo"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Research"
+    },
+    {
+      "name": "paper-podcast",
+      "source": {
+        "source": "local",
+        "path": "./plugins/en/paper-podcast"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Research"
+    },
+    {
+      "name": "paper-analysis-zh",
+      "source": {
+        "source": "local",
+        "path": "./plugins/zh/paper-analysis-zh"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Research"
+    },
+    {
+      "name": "paper-mindmap-zh",
+      "source": {
+        "source": "local",
+        "path": "./plugins/zh/paper-mindmap-zh"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Research"
+    },
+    {
+      "name": "paper-review-zh",
+      "source": {
+        "source": "local",
+        "path": "./plugins/zh/paper-review-zh"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Research"
+    },
+    {
+      "name": "paper-promo-zh",
+      "source": {
+        "source": "local",
+        "path": "./plugins/zh/paper-promo-zh"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Research"
+    },
+    {
+      "name": "paper-podcast-zh",
+      "source": {
+        "source": "local",
+        "path": "./plugins/zh/paper-podcast-zh"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Research"
+    },
+    {
+      "name": "rebuttal-write",
+      "source": {
+        "source": "local",
+        "path": "./plugins/en/rebuttal-write"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Research"
+    },
+    {
+      "name": "rebuttal-review",
+      "source": {
+        "source": "local",
+        "path": "./plugins/en/rebuttal-review"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Research"
+    },
+    {
+      "name": "rebuttal-write-zh",
+      "source": {
+        "source": "local",
+        "path": "./plugins/zh/rebuttal-write-zh"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Research"
+    },
+    {
+      "name": "rebuttal-review-zh",
+      "source": {
+        "source": "local",
+        "path": "./plugins/zh/rebuttal-review-zh"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Research"
+    }
+  ]
+}

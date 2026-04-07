@@ -1,0 +1,38 @@
+{
+  "name": "rebuttal-review-zh",
+  "version": "0.1.0",
+  "description": "学术会议 rebuttal 审核助手：事实准确性、论证完整性、语气把控与修改优先级。",
+  "author": {
+    "name": "CatVinci Studio",
+    "url": "https://github.com/CatVinci-Studio"
+  },
+  "homepage": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "repository": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "license": "MIT",
+  "keywords": [
+    "rebuttal",
+    "审核",
+    "检查",
+    "学术",
+    "审稿"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Rebuttal Review (ZH)",
+    "shortDescription": "学术会议 rebuttal 审核助手：事实准确性、论证完整性、语气把控与修改优先级。",
+    "longDescription": "学术会议 rebuttal 审核助手：事实准确性、论证完整性、语气把控与修改优先级。 This Codex manifest is generated from the existing Claude plugin definition so the same plugin folder can be used in Codex.",
+    "developerName": "CatVinci Studio",
+    "category": "Research",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+    "defaultPrompt": [
+      "审核这份 rebuttal 草稿。",
+      "找出这份回复中的薄弱点。",
+      "给这份 rebuttal 排修改优先级。"
+    ],
+    "brandColor": "#2563EB"
+  }
+}

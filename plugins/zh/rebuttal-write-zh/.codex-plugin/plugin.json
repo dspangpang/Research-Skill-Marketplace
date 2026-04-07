@@ -1,0 +1,38 @@
+{
+  "name": "rebuttal-write-zh",
+  "version": "0.1.0",
+  "description": "学术会议 rebuttal 撰写助手：策略制定、逐条回复、补充实验清单。",
+  "author": {
+    "name": "CatVinci Studio",
+    "url": "https://github.com/CatVinci-Studio"
+  },
+  "homepage": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "repository": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "license": "MIT",
+  "keywords": [
+    "rebuttal",
+    "撰写",
+    "回复",
+    "学术",
+    "审稿"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Rebuttal Write (ZH)",
+    "shortDescription": "学术会议 rebuttal 撰写助手：策略制定、逐条回复、补充实验清单。",
+    "longDescription": "学术会议 rebuttal 撰写助手：策略制定、逐条回复、补充实验清单。 This Codex manifest is generated from the existing Claude plugin definition so the same plugin folder can be used in Codex.",
+    "developerName": "CatVinci Studio",
+    "category": "Research",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+    "defaultPrompt": [
+      "帮我写 rebuttal。",
+      "逐条起草审稿回复。",
+      "制定 rebuttal 策略和实验计划。"
+    ],
+    "brandColor": "#2563EB"
+  }
+}

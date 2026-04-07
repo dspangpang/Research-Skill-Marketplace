@@ -1,0 +1,38 @@
+{
+  "name": "paper-mindmap-zh",
+  "version": "0.1.0",
+  "description": "论文思维导图生成工具：基于 Mermaid 生成思维导图与方法流程图。",
+  "author": {
+    "name": "CatVinci Studio",
+    "url": "https://github.com/CatVinci-Studio"
+  },
+  "homepage": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "repository": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "license": "MIT",
+  "keywords": [
+    "论文",
+    "思维导图",
+    "可视化",
+    "mermaid",
+    "流程图"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Paper Mindmap (ZH)",
+    "shortDescription": "论文思维导图生成工具：基于 Mermaid 生成思维导图与方法流程图。",
+    "longDescription": "论文思维导图生成工具：基于 Mermaid 生成思维导图与方法流程图。 This Codex manifest is generated from the existing Claude plugin definition so the same plugin folder can be used in Codex.",
+    "developerName": "CatVinci Studio",
+    "category": "Research",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+    "defaultPrompt": [
+      "为这篇论文生成思维导图。",
+      "把这篇论文整理成 Mermaid 图。",
+      "梳理论文结构、贡献和局限。"
+    ],
+    "brandColor": "#2563EB"
+  }
+}

@@ -5,11 +5,7 @@ description: "Academic rebuttal audit assistant — review and improve an existi
 
 # Rebuttal Review — Academic Rebuttal Audit Assistant
 
-> **Tool Compatibility Note**: The "read file" operations in this skill use different tools depending on the environment:
-> - **Claude Desktop**: Use the `view` tool with path prefix `/mnt/skills/user/rebuttal-review/`
-> - **Claude Code**: Use the `Read` tool with path prefix `${CLAUDE_SKILL_DIR}/`
->
-> Automatically select the correct tool and path based on the current runtime environment. Paths below use `${CLAUDE_SKILL_DIR}/` as a unified placeholder.
+> **Runtime Note**: When this skill needs bundled references, read files from this skill's own directory. Paths below are relative to the skill root.
 
 ## Core Principle
 
@@ -19,7 +15,7 @@ description: "Academic rebuttal audit assistant — review and improve an existi
 
 ## Step 0: Load Shared Rules
 
-Use the `Read` tool to read `${CLAUDE_SKILL_DIR}/shared/rebuttal_core.md`, loading the paper understanding framework, reviewer analysis framework, writing rules, and formatting standards.
+Read `shared/rebuttal_core.md` from this skill bundle, loading the paper understanding framework, reviewer analysis framework, writing rules, and formatting standards.
 
 This step is **completed silently — do not show to the user**.
 

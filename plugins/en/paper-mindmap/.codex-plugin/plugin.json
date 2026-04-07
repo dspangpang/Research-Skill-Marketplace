@@ -1,0 +1,38 @@
+{
+  "name": "paper-mindmap",
+  "version": "0.1.0",
+  "description": "Generate Mermaid mindmaps and flowcharts from research papers.",
+  "author": {
+    "name": "CatVinci Studio",
+    "url": "https://github.com/CatVinci-Studio"
+  },
+  "homepage": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "repository": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "license": "MIT",
+  "keywords": [
+    "paper",
+    "mindmap",
+    "visualization",
+    "mermaid",
+    "flowchart"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Paper Mindmap",
+    "shortDescription": "Generate Mermaid mindmaps and flowcharts from research papers.",
+    "longDescription": "Generate Mermaid mindmaps and flowcharts from research papers. This Codex manifest is generated from the existing Claude plugin definition so the same plugin folder can be used in Codex.",
+    "developerName": "CatVinci Studio",
+    "category": "Research",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+    "defaultPrompt": [
+      "Build a mindmap for this paper.",
+      "Turn this paper into a Mermaid diagram.",
+      "Map the paper's structure and contributions."
+    ],
+    "brandColor": "#2563EB"
+  }
+}

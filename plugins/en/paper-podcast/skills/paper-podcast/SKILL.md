@@ -5,11 +5,7 @@ description: "Transform research papers into podcast scripts with optional MP3 a
 
 # Paper Podcast — Podcast Script & Audio Generator
 
-> **Tool Compatibility Note**: The "read file" operations in this skill use different tools depending on the environment:
-> - **Claude Desktop**: Use the `view` tool with path prefix `/mnt/skills/user/paper-podcast/`
-> - **Claude Code**: Use the `Read` tool with path prefix `${CLAUDE_SKILL_DIR}/`
->
-> Automatically select the correct tool and path based on the current runtime environment. Paths below use `${CLAUDE_SKILL_DIR}/` as a unified placeholder.
+> **Runtime Note**: When this skill needs bundled references, read files from this skill's own directory. Paths below are relative to the skill root.
 
 ## Step 1: Pre-check
 
@@ -22,7 +18,7 @@ Check whether the user has provided paper content:
 
 ## Step 2: Understand the Paper
 
-Use the `Read` tool to read `${CLAUDE_SKILL_DIR}/shared/paper_core.md`, and internally construct `PAPER_CORE` following the extraction schema.
+Read `shared/paper_core.md` from this skill bundle, and internally construct `PAPER_CORE` following the extraction schema.
 
 This step is **completed silently — do not show the extraction process to the user**.
 
@@ -34,63 +30,16 @@ This step is **completed silently — do not show the extraction process to the 
 
 ---
 
-## Step 3: Detect edge-tts MCP Availability
+## Step 3: Detect Audio Tool Availability
 
 **This detection must be completed before asking about any podcast format.**
 
-### 3a. Load MCP Tool Definition
+Check whether the current runtime exposes an `edge-tts` MCP server or an equivalent text-to-speech tool.
 
-edge-tts is a deferred tool — **you must call `tool_search` to load the tool definition before using it**.
+- ✅ **Available** → Proceed to Step 4 and inform the user: "Audio generation is available in this runtime."
+- ❌ **Unavailable** → Continue anyway in text-only mode and inform the user: "No audio tool is available in this runtime, so I'll generate the script only."
 
-```
-tool_search(query="edge-tts list voices")
-```
-
-> ⚠️ Skipping this step and calling `edge-tts:list_voices` directly will fail because the tool is not loaded.
-
-### 3b. Detect MCP Connection Status
-
-After loading, attempt to call `edge-tts:list_voices` (no parameters):
-
-- ✅ **Call succeeds** → MCP is connected. Proceed to Step 4, inform user: "🎙️ edge-tts is ready — audio generation is available."
-- ❌ **Call fails / tool not found** → MCP is not connected. Output the installation guide below, then **continue anyway** (fall back to text-only script mode):
-
----
-
-### MCP Not Connected — Prompt Content
-
-> ⚠️ **edge-tts MCP not detected. Only text scripts will be generated this time.**
->
-> To enable MP3 audio generation, follow these steps:
->
-> **Step 1: Confirm `uvx` is installed**
-> ```bash
-> which uvx
-> ```
-> No output? Install it:
-> ```bash
-> curl -LsSf https://astral.sh/uv/install.sh | sh
-> ```
->
-> **Step 2: Add the following to your Claude Desktop config file**
->
-> Config file path:
-> - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
-> - Windows: `%APPDATA%\Claude\claude_desktop_config.json`
->
-> Add under `mcpServers`:
-> ```json
-> "edge-tts": {
->   "command": "/replace-with-full-uvx-path/uvx",
->   "args": ["better-tts-mcp"]
-> }
-> ```
-> > 💡 Replace the path above with the output of `which uvx`, e.g., `/Users/yourname/.local/bin/uvx`
->
-> **Step 3: Restart Claude Desktop and reopen the conversation.**
->
-> ---
-> Continuing with text script generation. Once installed, re-run to generate audio directly 👇
+Do not assume any specific loader such as `tool_search`, and do not require a Claude-specific configuration flow inside this skill.
 
 ---
 
@@ -226,12 +175,12 @@ Character setup:
 
 ## Step 7: Generate Audio (When MCP Is Available)
 
-> ⚠️ If Step 3 detected MCP is unavailable, skip this step. Output text script only with installation instructions.
+> ⚠️ If Step 3 detected no audio tool, skip this step and output the text script only.
 
 ### ⚠️ Critical Note on output_dir
 
-The edge-tts MCP runs on the **user's local machine**. File paths must be local filesystem paths,
-**not** Claude cloud container paths (e.g., `/mnt/user-data/outputs` or `/home/claude`).
+The audio tool runs on the **user's local machine**. File paths must be local filesystem paths,
+not remote or sandbox-only container paths.
 
 **You must ask the user for the output directory before generating.** Example:
 
@@ -248,7 +197,7 @@ The edge-tts MCP runs on the **user's local machine**. File paths must be local 
 **❌ Never use these paths** (will cause Read-only filesystem or Permission denied):
 - `.` (current directory — MCP process cwd may be read-only)
 - `~/Desktop`, `~/Downloads` (`~` is not expanded by MCP; use full path like `/Users/xxx/Desktop`)
-- `/mnt/...`, `/home/claude/...` (cloud container paths, inaccessible to MCP)
+- `/mnt/...`, `/home/...` paths that belong to a remote container rather than the user's local machine
 - `/Users` (root-level, no write permission; must go to a specific user subdirectory)
 
 ### Solo Audio (call edge-tts:text_to_speech)

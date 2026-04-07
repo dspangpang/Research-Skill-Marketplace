@@ -1,15 +1,11 @@
 ---
 name: paper-podcast-zh
-description: "论文播客脚本与音频生成工具。每当用户上传论文并要求生成"播客"、"podcast"、"音频"、"做个播客"、"把论文变成音频"、"语音讲解"时触发。也包括用户说"帮我录一期关于这篇论文的播客"、"用对话形式讲解这篇论文"、"生成播客脚本"等场景。"
+description: "论文播客脚本与音频生成工具。用户上传论文并要求生成播客、音频讲解、对话式解读、旁白脚本或把论文变成可听内容时触发。"
 ---
 
 # Paper Podcast — 论文播客脚本与音频生成工具
 
-> **工具适配说明**：本 Skill 中"读取文件"操作在不同环境下使用不同工具：
-> - **Claude Desktop**：使用 `view` 工具，路径前缀为 `/mnt/skills/user/paper-podcast-zh/`
-> - **Claude Code**：使用 `Read` 工具，路径前缀为 `${CLAUDE_SKILL_DIR}/`
->
-> 请根据当前运行环境自动选择正确的工具和路径。下文统一以 `${CLAUDE_SKILL_DIR}/` 表示文件路径。
+> **运行说明**：当本 Skill 需要读取附带参考文件时，直接从当前 skill 目录读取。下文路径均相对于该 skill 根目录。
 
 ## 第一步：前置检查
 
@@ -22,7 +18,7 @@ description: "论文播客脚本与音频生成工具。每当用户上传论文
 
 ## 第二步：理解论文
 
-使用 `Read` 工具读取 `${CLAUDE_SKILL_DIR}/shared/paper_core.md`，按照其中的提取框架在内部构建 `PAPER_CORE`。
+读取 `shared/paper_core.md`，按照其中的提取框架在内部构建 `PAPER_CORE`。
 
 这一步**静默完成，不向用户展示提取过程**。
 
@@ -34,63 +30,16 @@ description: "论文播客脚本与音频生成工具。每当用户上传论文
 
 ---
 
-## 第三步：检测 edge-tts MCP 是否可用
+## 第三步：检测音频工具是否可用
 
 **在询问任何播客形式之前，必须先完成此检测。**
 
-### 3a. 加载 MCP 工具定义
+检查当前运行环境是否暴露了 `edge-tts` MCP 或等价的文本转语音工具。
 
-edge-tts 是延迟加载工具（deferred tool），**必须先调用 `tool_search` 加载工具定义，才能使用**。
+- ✅ **可用** → 正常进入第四步，并告知用户："当前运行环境支持直接生成音频。"
+- ❌ **不可用** → 仍继续执行，但降级为纯文字脚本模式，并告知用户："当前运行环境没有可用的音频工具，我会先生成脚本。"
 
-```
-tool_search(query="edge-tts list voices")
-```
-
-> ⚠️ 如果跳过此步骤直接调用 `edge-tts:list_voices`，会因为工具未加载而失败。
-
-### 3b. 检测 MCP 连接状态
-
-加载成功后，尝试调用 `edge-tts:list_voices` 工具（无参数）：
-
-- ✅ **调用成功** → MCP 已连接，正常进入第四步，告知用户"🎙️ edge-tts 已就绪，可以直接生成音频"
-- ❌ **调用失败 / 工具不存在** → MCP 未连接，输出以下安装引导后**仍继续执行**（降级为纯文字脚本模式）：
-
----
-
-### MCP 未连接时的提示内容
-
-> ⚠️ **未检测到 edge-tts MCP，本次只能输出文字脚本。**
->
-> 如需生成 MP3 音频，请按以下步骤安装：
->
-> **第一步：确认 `uvx` 已安装**
-> ```bash
-> which uvx
-> ```
-> 没有输出？运行以下命令安装：
-> ```bash
-> curl -LsSf https://astral.sh/uv/install.sh | sh
-> ```
->
-> **第二步：在 Claude Desktop 配置文件中添加以下内容**
->
-> 配置文件路径：
-> - macOS：`~/Library/Application Support/Claude/claude_desktop_config.json`
-> - Windows：`%APPDATA%\Claude\claude_desktop_config.json`
->
-> 在 `mcpServers` 中添加：
-> ```json
-> "edge-tts": {
->   "command": "/替换为uvx完整路径/uvx",
->   "args": ["better-tts-mcp"]
-> }
-> ```
-> > 💡 用 `which uvx` 的输出替换上方路径，例如 `/Users/yourname/.local/bin/uvx`
->
-> **第三步：重启 Claude Desktop，重新打开对话即可。**
->
-> ---
-> 现在继续为你生成文字脚本，安装完成后重新运行即可直接生成音频 👇
+不要假设存在 `tool_search` 之类的特定工具加载流程，也不要在本 Skill 中要求 Claude 专属的配置步骤。
 
 ---
 
@@ -226,12 +175,12 @@ tool_search(query="edge-tts list voices")
 
 ## 第七步：生成音频（MCP 可用时执行）
 
-> ⚠️ 若第三步检测到 MCP 不可用，跳过本步骤，直接输出文字脚本并附上安装提示。
+> ⚠️ 若第三步检测到没有可用音频工具，跳过本步骤，直接输出文字脚本。
 
 ### ⚠️ output_dir 关键说明
 
-edge-tts MCP 运行在**用户本地机器**上，写文件时路径是用户本地的文件系统路径，
-**不是** Claude 云端容器的路径（如 `/mnt/user-data/outputs` 或 `/home/claude`）。
+音频工具运行在**用户本地机器**上，写文件时路径应是用户本地文件系统路径，
+不是远程或沙箱容器专用路径。
 
 **必须在生成前向用户询问输出目录**，示例话术：
 
@@ -248,7 +197,7 @@ edge-tts MCP 运行在**用户本地机器**上，写文件时路径是用户本
 **❌ 绝对不要使用以下路径**（会报 Read-only filesystem 或 Permission denied）：
 - `.`（当前目录，MCP 进程的 cwd 可能只读）
 - `~/Desktop`、`~/Downloads`（`~` 波浪号不会被 MCP 展开，必须用完整路径如 `/Users/xxx/Desktop`）
-- `/mnt/...`、`/home/claude/...`（云端容器路径，MCP 无法访问）
+- `/mnt/...`、`/home/...` 这类远程容器路径（本地音频工具通常无法访问）
 - `/Users`（根目录无写权限，必须到具体用户子目录）
 
 ### 单人音频（调用 edge-tts:text_to_speech）

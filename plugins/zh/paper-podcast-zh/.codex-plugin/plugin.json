@@ -1,0 +1,38 @@
+{
+  "name": "paper-podcast-zh",
+  "version": "0.1.0",
+  "description": "论文播客脚本与音频生成工具：单人解说或双人对话，支持 edge-tts 生成 MP3。",
+  "author": {
+    "name": "CatVinci Studio",
+    "url": "https://github.com/CatVinci-Studio"
+  },
+  "homepage": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "repository": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "license": "MIT",
+  "keywords": [
+    "论文",
+    "播客",
+    "音频",
+    "tts",
+    "科普"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Paper Podcast (ZH)",
+    "shortDescription": "论文播客脚本与音频生成工具：单人解说或双人对话，支持 edge-tts 生成 MP3。",
+    "longDescription": "论文播客脚本与音频生成工具：单人解说或双人对话，支持 edge-tts 生成 MP3。 This Codex manifest is generated from the existing Claude plugin definition so the same plugin folder can be used in Codex.",
+    "developerName": "CatVinci Studio",
+    "category": "Research",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+    "defaultPrompt": [
+      "把这篇论文改成播客脚本。",
+      "生成这篇论文的双人对话播客。",
+      "把论文内容写成 5 分钟解说稿。"
+    ],
+    "brandColor": "#2563EB"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "paper-review-zh",
+  "version": "0.1.0",
+  "description": "论文审稿意见生成工具：按顶会审稿格式输出结构化评审报告。",
+  "author": {
+    "name": "CatVinci Studio",
+    "url": "https://github.com/CatVinci-Studio"
+  },
+  "homepage": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "repository": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "license": "MIT",
+  "keywords": [
+    "论文",
+    "审稿",
+    "peer-review",
+    "评审",
+    "学术"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Paper Review (ZH)",
+    "shortDescription": "论文审稿意见生成工具：按顶会审稿格式输出结构化评审报告。",
+    "longDescription": "论文审稿意见生成工具：按顶会审稿格式输出结构化评审报告。 This Codex manifest is generated from the existing Claude plugin definition so the same plugin folder can be used in Codex.",
+    "developerName": "CatVinci Studio",
+    "category": "Research",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+    "defaultPrompt": [
+      "按顶会风格评审这篇论文。",
+      "给这篇论文写审稿意见。",
+      "总结优点、缺点和问题。"
+    ],
+    "brandColor": "#2563EB"
+  }
+}

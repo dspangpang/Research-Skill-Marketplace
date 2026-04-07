@@ -1,0 +1,38 @@
+{
+  "name": "paper-analysis",
+  "version": "0.1.0",
+  "description": "Deep academic analysis tool for research papers: motivation, method design, experiments, and significance.",
+  "author": {
+    "name": "CatVinci Studio",
+    "url": "https://github.com/CatVinci-Studio"
+  },
+  "homepage": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "repository": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+  "license": "MIT",
+  "keywords": [
+    "paper",
+    "research",
+    "analysis",
+    "academic",
+    "deep-dive"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Paper Analysis",
+    "shortDescription": "Deep academic analysis tool for research papers: motivation, method design, experiments, and significance.",
+    "longDescription": "Deep academic analysis tool for research papers: motivation, method design, experiments, and significance. This Codex manifest is generated from the existing Claude plugin definition so the same plugin folder can be used in Codex.",
+    "developerName": "CatVinci Studio",
+    "category": "Research",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/CatVinci-Studio/Research-Skill-Marketplace",
+    "defaultPrompt": [
+      "Analyze this paper in depth.",
+      "Explain this paper's method and experiments.",
+      "Summarize this paper for a researcher."
+    ],
+    "brandColor": "#2563EB"
+  }
+}
